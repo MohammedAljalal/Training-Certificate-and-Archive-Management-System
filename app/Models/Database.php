@@ -29,7 +29,10 @@ class Database
             } catch (PDOException $e) {
                 log_error('Database connection failed', ['message' => $e->getMessage()]);
                 http_response_code(503);
-                echo '<h1>Service Unavailable</h1><p>Unable to connect to the database. Please check your configuration.</p>';
+                $details = sprintf('Host: %s | Port: %s | Database: %s | User: %s', $cfg['host'], $cfg['port'], $cfg['database'], $cfg['username']);
+                echo '<h1>Service Unavailable</h1>';
+                echo '<p>Unable to connect to the database. Please check your configuration.</p>';
+                echo '<p><small style="color:#888">' . htmlspecialchars($details) . '<br>Error: ' . htmlspecialchars($e->getMessage()) . '</small></p>';
                 exit;
             }
         }

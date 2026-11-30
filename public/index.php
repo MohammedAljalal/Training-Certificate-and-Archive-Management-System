@@ -101,6 +101,13 @@ function matchRouteStr(string $pattern, string $path): array|false
 try {
     // ── Public routes ──────────────────────────────────────────
     if ($path === '' || $path === 'home') {
+        if (is_logged_in()) {
+            redirect(is_admin() ? 'admin/dashboard' : 'participant/dashboard');
+        }
+        redirect('login');
+    }
+
+    if ($path === 'landing') {
         view('public.home', ['title' => 'CertiArchive']);
         exit;
     }
