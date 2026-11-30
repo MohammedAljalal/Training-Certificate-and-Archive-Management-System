@@ -1,31 +1,28 @@
 FROM php:8.2-cli-alpine
 
-# Install system dependencies & PHP extensions
+# Install system dependencies required for GD and Zip extensions
 RUN apk add --no-cache \
     freetype-dev \
     libjpeg-turbo-dev \
     libpng-dev \
     libzip-dev \
-    oniguruma-dev \
-    mariadb-connector-c \
-    mariadb-client \
     git \
     unzip \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) gd pdo pdo_mysql mbstring zip
+    && docker-php-ext-install -j$(nproc) gd pdo pdo_mysql zip
 
-# Install Composer
+# Install Composer from official image
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
-# Copy application files
+# Copy project files
 COPY . .
 
-# Install dependencies (ignoring platform reqs so it never fails on any host)
+# Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs --no-interaction
 
-# Prepare storage directories with full permissions
+# Prepare storage directories with write permissions
 RUN mkdir -p storage/certificates storage/logs storage/cache \
     && chmod -R 777 storage
 

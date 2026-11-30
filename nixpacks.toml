@@ -1,17 +1,8 @@
-# Railway Nixpacks configuration for CertiArchive
+# Nixpacks configuration
 [variables]
 NIXPACKS_PHP_VERSION = "8.2"
 COMPOSER_ALLOW_SUPERUSER = "1"
 COMPOSER_IGNORE_PLATFORM_REQS = "1"
-
-[phases.setup]
-nixPkgs = [
-  "php82",
-  "php82Packages.composer",
-  "php82Extensions.pdo_mysql",
-  "php82Extensions.mbstring",
-  "php82Extensions.gd"
-]
 
 [phases.install]
 cmds = [
