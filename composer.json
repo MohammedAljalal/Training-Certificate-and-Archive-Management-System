@@ -17,7 +17,11 @@
         ]
     },
     "config": {
-        "optimize-autoloader": true
+        "optimize-autoloader": true,
+        "platform-check": false,
+        "platform": {
+            "php": "8.2.0"
+        }
     },
     "audit": {
         "ignore": [
